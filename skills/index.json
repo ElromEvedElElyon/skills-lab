@@ -1,0 +1,39 @@
+{
+  "version": "0.1.0",
+  "name": "skills-lab",
+  "description": "Markdown-based skill catalogue for LLM workflows. Public OSS subset.",
+  "license": "MIT",
+  "schema_version": 1,
+  "packs": [
+    {
+      "id": "encoders",
+      "version": "0.1.0",
+      "category": "encoder",
+      "description": "Prompt template wrappers for downstream LLM tasks.",
+      "directory": "encoders",
+      "skills": ["concise", "codegen_strict"],
+      "empirical_status": "codegen_strict +65% pass@1 on HumanEval n=20 (Qwen 3B local)",
+      "citations": ["HumanEval Chen 2021", "LiveCodeBench Jain 2024"]
+    },
+    {
+      "id": "judges",
+      "version": "0.1.0",
+      "category": "judge",
+      "description": "Pairwise judge prompt templates.",
+      "directory": "judges",
+      "skills": ["pairwise_default", "pairwise_codegen_strict"],
+      "empirical_status": "Used in BT pairwise audits; see judge.lab for runtime",
+      "citations": ["Chiang ICML 2024 Chatbot Arena"]
+    }
+  ],
+  "build": {
+    "min_python": "3.10",
+    "deps": []
+  },
+  "runtime_notes": [
+    "Skills are pure Markdown with YAML-ish frontmatter (subset parser, no PyYAML dep).",
+    "Discoverable via SkillRegistry.from_directory(<path>).",
+    "Each .md must have a {prompt} placeholder in body.",
+    "Match-rules: rule_K with belief-field min/max OR rule_K_default: true."
+  ]
+}
